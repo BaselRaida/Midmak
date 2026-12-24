@@ -4,6 +4,7 @@ import { coinName } from './coins.ts';
 import { corrupt, fresh, isMissing, parseState, priceError, saveFailed, update, useStore, type State } from './store.ts';
 import { Confirm, Field, Icon, Logo, N, dateFmt, money, parseNum, pct, plain, priceFmt, priceOf, qtyFmt, signed, signedPct, t } from './lib.tsx';
 import { BuyForm, CloseDay, EditForm, FlowForm, RuleList, SellForm, StopForm } from './forms.tsx';
+import { fontName, installFont, removeFont } from './font.ts';
 import { Install } from './Install.tsx';
 import { Wall } from './Wall.tsx';
 
@@ -274,6 +275,28 @@ function ImportButton() {
     {next && <Confirm text={t('importQ')} action={t('replace')} onYes={() => update({ ...fresh(), ...next })} onClose={() => setNext(null)} />}</>;
 }
 
+function FontPicker() {
+  const [state, setState] = useState<'' | 'busy' | 'bad'>('');
+  const [, bump] = useState(0);
+  const pick = async (e: Event) => {
+    const el = e.currentTarget as HTMLInputElement, files = [...el.files ?? []];
+    if (!files.length) return;
+    setState('busy');
+    const ok = await installFont(files);
+    el.value = '';
+    setState(ok ? '' : 'bad');
+  };
+  return <>
+    <p>{fontName ? <>{t('fontOn', { f: '' }).replace(/\.$/, '')}<bdi dir="ltr">{fontName}</bdi></> : t('fontHow')}</p>
+    <div class="actions">
+      {!fontName && <a class="btn quiet" href="https://font.thmanyah.com" target="_blank" rel="noopener">{t('fontSite')}</a>}
+      <label class="btn file">{t(state === 'busy' ? 'fontBusy' : 'fontPick')}<input type="file" multiple onChange={pick} /></label>
+      {fontName && <button class="btn quiet" onClick={async () => { await removeFont(); setState(''); bump(n => n + 1); }}>{t('fontOff')}</button>}
+    </div>
+    {state === 'bad' && <p class="err" role="alert">{t('fontBad')}</p>}
+  </>;
+}
+
 function Settings({ setModal }: { setModal: (m: Modal) => void }) {
   const { s } = useStore();
   const tot = totals(s);
@@ -296,6 +319,7 @@ function Settings({ setModal }: { setModal: (m: Modal) => void }) {
     <h2>{t('look')}</h2>
     <Segment label={t('lang')} value={s.lang} onChange={lang => update({ lang })} options={[['ar', 'العربية'], ['en', 'English']]} />
     <Segment label={t('theme')} value={s.theme} onChange={theme => update({ theme })} options={[['auto', t('auto')], ['light', t('light')], ['dark', t('dark')]]} />
+    <h2>{t('font')}</h2><FontPicker />
     <h2>{t('install')}</h2><Install always />
     <h2>{t('data')}</h2><p>{t('dataNote')}</p>
     <div class="actions"><button class="btn" onClick={save}>{t('export')}</button><ImportButton /></div>

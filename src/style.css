@@ -1,7 +1,4 @@
-/* Drop the licensed Thmanyah files in public/fonts with these names; until then Plex is used. */
-@font-face { font-family: Thmanyah; font-weight: 400 500; font-display: swap; src: local('Thmanyah Sans'), url('/fonts/thmanyahsans-Medium.woff2') format('woff2'); }
-@font-face { font-family: Thmanyah; font-weight: 600 900; font-display: swap; src: local('Thmanyah Sans Bold'), url('/fonts/thmanyahsans-Bold.woff2') format('woff2'); }
-
+/* Thmanyah is loaded from the user's own file by font.ts; Plex covers for it until then. */
 :root {
   color-scheme: light dark;
   --olive: #2f3b22; --olive-deep: #232d19; --butter: #f4e7b0; --gold: #e3a72f; --sage: #8fa36b;
@@ -61,6 +58,7 @@ small { font-size: .8125rem; color: var(--soft); font-weight: 400; }
 .btn { min-height: 48px; padding: .5rem 1.125rem; border-radius: 6px; border: 1.5px solid var(--main); font-weight: 500; display: inline-flex; align-items: center; justify-content: center; }
 .btn.main { background: var(--main); color: var(--on-main); width: 100%; font-weight: 700; }
 .btn.small { min-height: 44px; padding: .25rem .875rem; flex: none; } .btn.quiet { border-color: var(--line); } .btn.red { color: var(--down); } .btn.danger { background: #a8361f; border-color: #a8361f; color: #fff; }
+a.btn { color: inherit; text-decoration: none; }
 .btn:active { transform: translateY(1px); }
 .actions { display: flex; flex-wrap: wrap; gap: .625rem; } .actions .btn { flex: 1 1 auto; } .actions .btn.main { width: auto; flex-basis: 100%; }
 .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 6px; flex: none; }
