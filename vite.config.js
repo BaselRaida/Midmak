@@ -1,3 +1,3 @@
 import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
-export default defineConfig({ plugins: [preact()] });
+export default defineConfig({ plugins: [preact()], base: process.env.BASE_PATH ?? '/' });
