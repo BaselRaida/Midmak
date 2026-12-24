@@ -46,6 +46,8 @@ const D = {
   stale: ['آخر تحديث للأسعار {t}', 'Prices last updated {t}'], offline: ['تعذّر تحديث الأسعار', 'Could not update prices'],
   saveFail: ['تعذّر الحفظ على الجهاز. مساحة المتصفح ممتلئة أو محظورة.', 'Could not save on this device. Browser storage is full or blocked.'],
   corrupt: ['تعذّرت قراءة بياناتك المحفوظة. احتفظنا بنسخة منها على هذا الجهاز، ويمكنك استعادة نسختك الاحتياطية من الإعدادات.', 'Your saved data could not be read. A copy was kept on this device; you can restore your backup in Settings.'],
+  install: ['ثبّت التطبيق', 'Install app'], installWhy: ['ثبّت مدماك على شاشتك ليفتح كتطبيق.', 'Install Midmak to open it like any app.'], installed: ['مدماك مثبّت على هذا الجهاز.', 'Midmak is installed on this device.'],
+  installApple: ['في Safari اضغط زر المشاركة، ثم "إضافة إلى الشاشة الرئيسية".', 'In Safari, tap Share, then "Add to Home Screen".'], installMenu: ['افتح قائمة المتصفح ثم اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".', 'Open the browser menu, then choose "Install app" or "Add to Home screen".'],
   welcome: ['يوم فوق يوم', 'Day upon day'], welcomeText: ['المدماك صف الحجارة في الجدار. كل يوم تلتزم فيه بخطتك يضع حجرًا، حتى لو لم تتداول.', 'A midmak is a course of stones in a wall. Every day you keep to your plan lays a stone, even if you don’t trade.'], startCap: ['رأس المال الذي ستبدأ به (USDT)', 'Capital you start with (USDT)'], start: ['ابدأ البناء', 'Start building'],
 } as const satisfies Record<string, readonly [string, string]>;
 export type Key = keyof typeof D;

@@ -4,6 +4,7 @@ import { coinName } from './coins.ts';
 import { corrupt, fresh, isMissing, parseState, priceError, saveFailed, update, useStore, type State } from './store.ts';
 import { Confirm, Field, Icon, Logo, N, dateFmt, money, parseNum, pct, plain, priceFmt, priceOf, qtyFmt, signed, signedPct, t } from './lib.tsx';
 import { BuyForm, CloseDay, EditForm, FlowForm, RuleList, SellForm, StopForm } from './forms.tsx';
+import { Install } from './Install.tsx';
 import { Wall } from './Wall.tsx';
 
 type Tab = 'home' | 'trades' | 'record' | 'settings';
@@ -78,6 +79,7 @@ function Welcome() {
       <button class="btn main">{t('start')}</button>
     </form>
     <ImportButton />
+    <Install />
   </main>;
 }
 
@@ -117,6 +119,7 @@ function Home({ setModal, open, laid }: { setModal: (m: Modal) => void; open: (i
       <Wall list={list} open={!done} laid={laid} />
     </section>
     <section class="page">
+      <Install />
       {lateDay && <div class="suggest"><span>{t('yesterdayOpen')}</span><button class="btn small" onClick={() => setModal({ k: 'day', day: yesterday })}>{t('closeYesterday')}</button></div>}
       <div class="today">
         <div class="row"><h2>{t('todayRealized')}</h2><span class="fine">{t('ofGoal', { g: '' })}<N>{pct(s.goalPct)}</N></span></div>
@@ -293,6 +296,7 @@ function Settings({ setModal }: { setModal: (m: Modal) => void }) {
     <h2>{t('look')}</h2>
     <Segment label={t('lang')} value={s.lang} onChange={lang => update({ lang })} options={[['ar', 'العربية'], ['en', 'English']]} />
     <Segment label={t('theme')} value={s.theme} onChange={theme => update({ theme })} options={[['auto', t('auto')], ['light', t('light')], ['dark', t('dark')]]} />
+    <h2>{t('install')}</h2><Install always />
     <h2>{t('data')}</h2><p>{t('dataNote')}</p>
     <div class="actions"><button class="btn" onClick={save}>{t('export')}</button><ImportButton /></div>
     <p class="fine">{t('priceSrc')}</p>
